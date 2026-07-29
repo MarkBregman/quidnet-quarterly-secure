@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quidnet Ventures — Quarterly Portfolio Update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-blue:   #282561;
+    --aqua:        #23BDC3;
+    --light-aqua:  #86DFE0;
+    --white:       #ffffff;
+    --off-white:   #f7f9fc;
+    --bg:          #f0f4f8;
+    --border:      #dce4ed;
+    --text:        #282561;
+    --text-body:   #3a3d5c;
+    --text-muted:  #6b7290;
+    --text-dim:    #aab0c8;
+    --red:         #e05c5c;
+    --aqua-dim:    rgba(35,189,195,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Progress */
+  #progress-bar-wrap { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--border); z-index: 100; }
+  #progress-bar { height: 100%; background: linear-gradient(90deg, var(--deep-blue), var(--aqua)); transition: width 0.5s cubic-bezier(.4,0,.2,1); width: 0%; }
+
+  /* Header */
+  header { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 40px; }
+  .header-inner { max-width: 720px; margin: 0 auto; padding: 22px 0; display: flex; align-items: center; }
+  .qv-logo-wrap { display: flex; align-items: center; gap: 12px; }
+  .qv-logo-mark { width: 42px; height: 42px; flex-shrink: 0; }
+  .qv-logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .wordmark-main { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.06em; color: var(--deep-blue); text-transform: uppercase; }
+  .wordmark-sub { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: 0.22em; color: var(--deep-blue); text-transform: uppercase; margin-top: 3px; }
+
+  /* Hero */
+  .hero { background: var(--deep-blue); padding: 48px 40px 44px; }
+  .hero-inner { max-width: 720px; margin: 0 auto; }
+  .hero-eyebrow { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--aqua); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.18; color: var(--white); margin-bottom: 16px; }
+  .hero h1 em { font-style: normal; color: var(--aqua); }
+  .hero-sub { font-size: 14.5px; color: var(--light-aqua); line-height: 1.7; max-width: 520px; }
+
+  /* Main */
+  main { flex: 1; max-width: 720px; width: 100%; margin: 0 auto; padding: 40px 40px 80px; }
+
+  /* Intro card */
+  .intro-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--aqua); border-radius: 8px; padding: 18px 22px; margin-bottom: 32px; font-size: 13.5px; line-height: 1.7; color: var(--text-muted); }
+  .intro-card strong { color: var(--deep-blue); font-weight: 600; }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+
+  .section-header { margin-bottom: 28px; }
+  .section-num { display: inline-flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--aqua); margin-bottom: 10px; }
+  .section-num::before { content: ''; display: block; width: 20px; height: 2px; background: var(--aqua); border-radius: 2px; }
+  .section-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 24px; color: var(--deep-blue); margin-bottom: 6px; }
+  .section-subtitle { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* Form card */
+  .form-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 30px; margin-bottom: 4px; }
+
+  /* Fields */
+  .field-group { margin-bottom: 22px; }
+  .field-group:last-child { margin-bottom: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field-row .field-group { margin-bottom: 0; }
+
+  label { display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--deep-blue); margin-bottom: 7px; }
+  label .req { color: var(--aqua); margin-left: 2px; }
+  label .hint { display: block; font-family: 'Open Sans', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--text-dim); margin-top: 2px; }
+
+  input[type="text"], input[type="email"], input[type="number"], select, textarea {
+    width: 100%; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 6px;
+    padding: 10px 13px; font-family: 'Open Sans', sans-serif; font-size: 14px; color: var(--text-body);
+    outline: none; transition: border-color 0.18s, box-shadow 0.18s; -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--aqua); background: var(--white); box-shadow: 0 0 0 3px rgba(35,189,195,0.13); }
+  input::placeholder, textarea::placeholder { color: var(--text-dim); }
+  textarea { resize: vertical; min-height: 92px; line-height: 1.65; }
+  select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2323BDC3' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 38px; }
+
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+  /* Pills */
+  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill-group input[type="radio"], .pill-group input[type="checkbox"] { display: none; }
+  .pill-group label { cursor: pointer; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 100px; padding: 7px 15px; font-family: 'Open Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted); transition: all 0.16s; margin: 0; }
+  .pill-group label:hover { border-color: var(--aqua); color: var(--deep-blue); }
+  .pill-group input:checked + label { background: var(--aqua-dim); border-color: var(--aqua); color: var(--deep-blue); font-weight: 600; }
+
+  /* Rating */
+  .rating-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rating-group input[type="radio"] { display: none; }
+  .rating-group label { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; text-transform: none; letter-spacing: 0; color: var(--text-muted); transition: all 0.15s; margin: 0; }
+  .rating-group label:hover { border-color: var(--aqua); color: var(--deep-blue); }
+  .rating-group input:checked + label { background: var(--deep-blue); border-color: var(--deep-blue); color: var(--white); }
+  .rating-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--text-dim); }
+
+  /* Metric grid */
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .metric-card { background: var(--off-white); border: 1.5px solid var(--border); border-radius: 8px; padding: 16px 18px; transition: border-color 0.18s, box-shadow 0.18s; }
+  .metric-card:focus-within { border-color: var(--aqua); box-shadow: 0 0 0 3px rgba(35,189,195,0.12); }
+  .metric-card label { font-size: 10px; letter-spacing: 0.12em; color: var(--text-dim); margin-bottom: 8px; }
+  .metric-card input { background: transparent; border: none; border-bottom: 1.5px solid var(--border); border-radius: 0; padding: 4px 0; font-size: 22px; font-weight: 700; color: var(--deep-blue); box-shadow: none; }
+  .metric-card input:focus { border-bottom-color: var(--aqua); background: transparent; box-shadow: none; }
+  .metric-suffix { font-size: 11px; color: var(--text-dim); margin-top: 5px; }
+
+  /* Nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+  .btn-back { background: transparent; border: 1.5px solid var(--border); border-radius: 6px; padding: 10px 20px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.16s; letter-spacing: 0.03em; }
+  .btn-back:hover { border-color: var(--deep-blue); color: var(--deep-blue); }
+  .btn-next { background: var(--deep-blue); border: none; border-radius: 6px; padding: 11px 26px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--white); cursor: pointer; transition: all 0.16s; }
+  .btn-next:hover { background: #1e1b4e; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(40,37,97,0.28); }
+  .btn-submit { background: var(--aqua); border: none; border-radius: 6px; padding: 11px 28px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--white); cursor: pointer; transition: all 0.16s; }
+  .btn-submit:hover { background: #1da8ae; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(35,189,195,0.38); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .step-counter { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: var(--text-dim); letter-spacing: 0.05em; }
+  .step-counter span { color: var(--aqua); }
+
+  /* Thank you */
+  #thankyou { display: none; text-align: center; padding: 80px 20px; animation: fadeUp 0.5s ease forwards; }
+  .ty-circle { width: 68px; height: 68px; background: var(--aqua); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 26px; }
+  #thankyou h2 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 30px; color: var(--deep-blue); margin-bottom: 14px; }
+  #thankyou p { font-size: 15px; color: var(--text-muted); max-width: 440px; margin: 0 auto; line-height: 1.7; }
+
+  /* Footer */
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 18px 40px; }
+  .footer-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  footer p { font-size: 12px; color: var(--text-dim); }
+  footer a { font-size: 12px; color: var(--aqua); text-decoration: none; font-weight: 600; }
+  footer a:hover { color: var(--deep-blue); }
+
+  @media (max-width: 600px) {
+    header, footer { padding: 0 20px; }
+    .hero { padding: 36px 20px 32px; }
+    .hero h1 { font-size: 26px; }
+    main { padding: 28px 20px 60px; }
+    .field-row, .metric-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+
+<header>
+  <div class="header-inner">
+    <div class="qv-logo-wrap">
+      <svg class="qv-logo-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 5 C15 7 9 13 9 22 C9 27 11 31 15 34.5 L23 18 Z" fill="#282561"/>
+        <path d="M16 37 C20 35 29 30 34 22 C37 16 35 10 30 7" stroke="#23BDC3" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+        <path d="M13 40.5 C18 38.5 30 32 35 24 C38 18 36 11 31 8" stroke="#86DFE0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="qv-logo-text">
+        <span class="wordmark-main">Quidnet</span>
+        <span class="wordmark-sub">Ventures</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Portfolio Update</div>
+    <h1>Quarterly Company<br><em>Progress Report</em></h1>
+    <p class="hero-sub">We're asking for 10–15 minutes of your time to stay current on your progress, challenges, and where we can best support you.</p>
+  </div>
+</div>
+
+<main>
+
+  <!-- S0 -->
+  <div class="section active" id="s0">
+    <div class="section-header">
+      <div class="section-num">Section 01 of 07</div>
+      <h2 class="section-title">Let's get started</h2>
+      <p class="section-subtitle">Tell us who you are and which company this update is for.</p>
+    </div>
+    <div class="intro-card">
+      This survey covers your most recent quarter. Responses are <strong>confidential</strong> and used solely by the Quidnet team for portfolio support and LP reporting. There are no right or wrong answers — honest signals help us help you better.
+    </div>
+    <div class="form-card">
+      <div class="field-row">
+        <div class="field-group">
+          <label for="company">Company name <span class="req">*</span></label>
+          <input type="text" id="company" placeholder="e.g. Acme Deep Tech Ltd">
+        </div>
+        <div class="field-group">
+          <label for="period">Reporting period <span class="req">*</span></label>
+          <select id="period">
+            <option value="" disabled selected>Select quarter</option>
+            <option value="Q1 2025">Q1 2025 (Jan–Mar)</option>
+            <option value="Q2 2025">Q2 2025 (Apr–Jun)</option>
+            <option value="Q3 2025">Q3 2025 (Jul–Sep)</option>
+            <option value="Q4 2025">Q4 2025 (Oct–Dec)</option>
+            <option value="Q1 2026" selected>Q1 2026 (Jan–Mar)</option>
+            <option value="Q2 2026">Q2 2026 (Apr–Jun)</option>
+            <option value="Q3 2026">Q3 2026 (Jul–Sep)</option>
+            <option value="Q4 2026">Q4 2026 (Oct–Dec)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label for="contact-name">Your name <span class="req">*</span></label>
+          <input type="text" id="contact-name" placeholder="Full name">
+        </div>
+        <div class="field-group">
+          <label for="contact-role">Your role <span class="req">*</span></label>
+          <input type="text" id="contact-role" placeholder="e.g. CEO, CTO">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="contact-email">Email address <span class="req">*</span></label>
+        <input type="email" id="contact-email" placeholder="you@company.com">
+      </div>
+    </div>
+    <div class="nav">
+      <span class="step-counter"><span>1</span> of 7</span>
+      <button class="btn-next" onclick="nextSection(0)">Company Status →</button>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">Section 02 of 07</div>
+      <h2 class="section-title">Company Health</h2>
+      <p class="section-subtitle">A quick pulse check on where things stand overall.</p>
+    </div>
+    <div class="form-card">
+      <div class="field-group">
+        <label>Overall company health this quarter <span class="req">*</span><span class="hint">Your honest gut feel</span></label>
+        <div class="pill-group">
+          <input type="radio" name="health" id="h1" value="Excellent"><label for="h1">🟢 Excellent</label>
+          <input type="radio" name="health" id="h2" value="Good"><label for="h2">🔵 Good</label>
+          <input type="radio" name="health" id="h3" value="Mixed"><label for="h3">🟡 Mixed</label>
+          <input type="radio" name="health" id="h4" value="Challenging"><label for="h4">🟠 Challenging</label>
+          <input type="radio" name="health" id="h5" value="Critical"><label for="h5">🔴 Critical</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Current development stage <span class="req">*</span></label>
+        <div class="pill-group">
+          <input type="radio" name="stage" id="st1" value="Pre-revenue"><label for="st1">Pre-revenue</label>
+          <input type="radio" name="stage" id="st2" value="Revenue generating"><label for="st2">Revenue generating</label>
+          <input type="radio" name="stage" id="st3" value="Growth"><label for="st3">Growth</label>
+          <input type="radio" name="stage" id="st4" value="Scaling"><label for="st4">Scaling</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Quidnet fund investment <span class="req">*</span><span class="hint">Select all that apply</span></label>
+        <div class="pill-group">
+          <input type="checkbox" name="fund" id="fd1" value="Fund I"><label for="fd1">Fund I</label>
+          <input type="checkbox" name="fund" id="fd2" value="Fund II"><label for="fd2">Fund II</label>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="field-group">
+        <label>Founder morale / team spirit this quarter<span class="hint">1 = Very low · 10 = Energised and firing</span></label>
+        <div class="rating-group">
+          <input type="radio" name="morale" id="m1" value="1"><label for="m1">1</label>
+          <input type="radio" name="morale" id="m2" value="2"><label for="m2">2</label>
+          <input type="radio" name="morale" id="m3" value="3"><label for="m3">3</label>
+          <input type="radio" name="morale" id="m4" value="4"><label for="m4">4</label>
+          <input type="radio" name="morale" id="m5" value="5"><label for="m5">5</label>
+          <input type="radio" name="morale" id="m6" value="6"><label for="m6">6</label>
+          <input type="radio" name="morale" id="m7" value="7"><label for="m7">7</label>
+          <input type="radio" name="morale" id="m8" value="8"><label for="m8">8</label>
+          <input type="radio" name="morale" id="m9" value="9"><label for="m9">9</label>
+          <input type="radio" name="morale" id="m10" value="10"><label for="m10">10</label>
+        </div>
+        <div class="rating-labels"><span>Very low</span><span>Energised</span></div>
+      </div>
+      <div class="field-group">
+        <label for="health-summary">In 2–3 sentences, what defined this quarter?<span class="hint">What will you remember it for?</span></label>
+        <textarea id="health-summary" rows="3" placeholder="The quarter in a nutshell…"></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevSection(1)">← Back</button>
+      <span class="step-counter"><span>2</span> of 7</span>
+      <button class="btn-next" onclick="nextSection(1)">Financials →</button>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">Section 03 of 07</div>
+      <h2 class="section-title">Financial Metrics</h2>
+      <p class="section-subtitle">Enter your best current figures. Estimates are fine — we're looking for direction, not precision.</p>
+    </div>
+    <div class="form-card">
+      <div class="metric-grid">
+        <div class="metric-card">
+          <label>Cash on hand</label>
+          <input type="text" id="cash" placeholder="0">
+          <div class="metric-suffix">NZ$ (or specify currency)</div>
+        </div>
+        <div class="metric-card">
+          <label>Monthly burn rate</label>
+          <input type="text" id="burn" placeholder="0">
+          <div class="metric-suffix">NZ$ per month</div>
+        </div>
+        <div class="metric-card">
+          <label>Runway</label>
+          <input type="text" id="runway" placeholder="0">
+          <div class="metric-suffix">Months at current burn</div>
+        </div>
+        <div class="metric-card">
+          <label>ARR / Annualised revenue</label>
+          <input type="text" id="arr" placeholder="0">
+          <div class="metric-suffix">NZ$ (0 if pre-revenue)</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="field-group">
+        <label>Revenue trajectory vs last quarter</label>
+        <div class="pill-group">
+          <input type="radio" name="rev-trend" id="rt1" value="Growing >50%"><label for="rt1">Growing &gt;50%</label>
+          <input type="radio" name="rev-trend" id="rt2" value="Growing 10-50%"><label for="rt2">Growing 10–50%</label>
+          <input type="radio" name="rev-trend" id="rt3" value="Flat"><label for="rt3">Flat</label>
+          <input type="radio" name="rev-trend" id="rt4" value="Declining"><label for="rt4">Declining</label>
+          <input type="radio" name="rev-trend" id="rt5" value="Pre-revenue"><label for="rt5">Pre-revenue</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="fin-notes">Any important financial context?<span class="hint">Large expected costs, one-off events, grant income, etc.</span></label>
+        <textarea id="fin-notes" rows="3" placeholder="Anything that helps us read the numbers correctly…"></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevSection(2)">← Back</button>
+      <span class="step-counter"><span>3</span> of 7</span>
+      <button class="btn-next" onclick="nextSection(2)">Milestones →</button>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">Section 04 of 07</div>
+      <h2 class="section-title">Milestones & KPIs</h2>
+      <p class="section-subtitle">What you set out to achieve, what you actually achieved, and what's ahead.</p>
+    </div>
+    <div class="form-card">
+      <div class="field-group">
+        <label for="milestones-achieved">Top 3 milestones achieved this quarter <span class="req">*</span><span class="hint">Product, commercial, technical, regulatory — whatever moved the needle most</span></label>
+        <textarea id="milestones-achieved" rows="5" placeholder="1. &#10;2. &#10;3. "></textarea>
+      </div>
+      <div class="field-group">
+        <label for="milestones-missed">Goals you set but didn't reach<span class="hint">No judgement — just helps us understand current trajectory</span></label>
+        <textarea id="milestones-missed" rows="4" placeholder="What slipped, and briefly why…"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="milestones-next">Top 3 goals for next quarter <span class="req">*</span><span class="hint">Be specific — these become the basis of our next check-in</span></label>
+        <textarea id="milestones-next" rows="5" placeholder="1. &#10;2. &#10;3. "></textarea>
+      </div>
+      <div class="divider"></div>
+      <div class="field-group">
+        <label for="kpi-primary">Primary KPI / north star metric<span class="hint">The single number that best measures your progress right now</span></label>
+        <input type="text" id="kpi-primary" placeholder="e.g. Active pilots: 3 → 7 this quarter">
+      </div>
+      <div class="field-group">
+        <label for="kpi-secondary">2–3 supporting metrics<span class="hint">Optional but useful</span></label>
+        <textarea id="kpi-secondary" rows="3" placeholder="e.g. Letters of intent: 4 | NPS: 72 | API calls/day: 12k"></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevSection(3)">← Back</button>
+      <span class="step-counter"><span>4</span> of 7</span>
+      <button class="btn-next" onclick="nextSection(3)">Team & Ops →</button>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">Section 05 of 07</div>
+      <h2 class="section-title">Team & Operations</h2>
+      <p class="section-subtitle">People are the engine. Let us know how the team is tracking.</p>
+    </div>
+    <div class="form-card">
+      <div class="field-row">
+        <div class="field-group">
+          <label for="headcount">Current headcount <span class="req">*</span></label>
+          <input type="number" id="headcount" placeholder="e.g. 8" min="1">
+        </div>
+        <div class="field-group">
+          <label for="headcount-change">Change vs last quarter</label>
+          <input type="text" id="headcount-change" placeholder="e.g. +2 FTE, -1 contractor">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="key-hires">Key hires or departures this quarter<span class="hint">Names optional — role and impact is what matters</span></label>
+        <textarea id="key-hires" rows="3" placeholder="e.g. Hired Head of Sales (Feb). Lost lead ML engineer (June) — replacement underway."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="open-roles">Critical open roles<span class="hint">Leave blank if none</span></label>
+        <textarea id="open-roles" rows="3" placeholder="e.g. Senior hardware engineer, Business development lead (APAC)"></textarea>
+      </div>
+      <div class="divider"></div>
+      <div class="field-group">
+        <label>Any IP, legal, regulatory, or compliance developments?</label>
+        <div class="pill-group">
+          <input type="radio" name="legal" id="l1" value="Yes - worth discussing"><label for="l1">Yes — worth discussing</label>
+          <input type="radio" name="legal" id="l2" value="Minor updates"><label for="l2">Minor updates</label>
+          <input type="radio" name="legal" id="l3" value="Nothing material"><label for="l3">Nothing material</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="legal-notes">Brief summary if yes / minor<span class="hint">Optional</span></label>
+        <textarea id="legal-notes" rows="3" placeholder="Patent filings, regulatory submissions, contract terms, governance changes…"></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevSection(4)">← Back</button>
+      <span class="step-counter"><span>5</span> of 7</span>
+      <button class="btn-next" onclick="nextSection(4)">Fundraising →</button>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">Section 06 of 07</div>
+      <h2 class="section-title">Fundraising & Capital</h2>
+      <p class="section-subtitle">Your current fundraising status and what you need from us.</p>
+    </div>
+    <div class="form-card">
+      <div class="field-group">
+        <label>Are you actively fundraising right now? <span class="req">*</span></label>
+        <div class="pill-group">
+          <input type="radio" name="fundraising" id="f1" value="Yes - active raise"><label for="f1">Yes — active raise</label>
+          <input type="radio" name="fundraising" id="f2" value="Planning to raise (next 6 months)"><label for="f2">Planning (next 6 months)</label>
+          <input type="radio" name="fundraising" id="f3" value="Not this year"><label for="f3">Not this year</label>
+          <input type="radio" name="fundraising" id="f4" value="Exploring options"><label for="f4">Exploring options</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="raise-details">Raise details<span class="hint">Target amount, instrument (SAFE, equity, grant), lead status, close target date</span></label>
+        <textarea id="raise-details" rows="4" placeholder="e.g. NZ$2M pre-seed SAFE, 40% committed, targeting close by end of Q2…"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="intro-asks">Specific investor introductions we could make?<span class="hint">Company name, fund name, or type of investor you're looking for</span></label>
+        <textarea id="intro-asks" rows="3" placeholder="e.g. Looking for a strategic corporate VC in agritech / agrifood sector…"></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevSection(5)">← Back</button>
+      <span class="step-counter"><span>6</span> of 7</span>
+      <button class="btn-next" onclick="nextSection(5)">How We Can Help →</button>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">Section 07 of 07</div>
+      <h2 class="section-title">How Can We Help?</h2>
+      <p class="section-subtitle">This is the section we read first. Be specific — vague asks get vague help.</p>
+    </div>
+    <div class="form-card">
+      <div class="field-group">
+        <label>Where would Quidnet's support be most valuable right now?<span class="hint">Select all that apply</span></label>
+        <div class="pill-group">
+          <input type="checkbox" name="support" id="sp1" value="Investor introductions"><label for="sp1">Investor intros</label>
+          <input type="checkbox" name="support" id="sp2" value="Customer / commercial introductions"><label for="sp2">Customer / commercial intros</label>
+          <input type="checkbox" name="support" id="sp3" value="Strategic advice"><label for="sp3">Strategic advice</label>
+          <input type="checkbox" name="support" id="sp4" value="Technical expertise"><label for="sp4">Technical expertise</label>
+          <input type="checkbox" name="support" id="sp5" value="Talent / hiring"><label for="sp5">Talent / hiring</label>
+          <input type="checkbox" name="support" id="sp6" value="PR / media"><label for="sp6">PR / media</label>
+          <input type="checkbox" name="support" id="sp7" value="Government / regulatory"><label for="sp7">Government / regulatory</label>
+          <input type="checkbox" name="support" id="sp8" value="Just a sounding board"><label for="sp8">Just a sounding board</label>
+          <input type="checkbox" name="support" id="sp9" value="Nothing right now"><label for="sp9">Nothing right now</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="top-ask">Single most important ask <span class="req">*</span><span class="hint">If we could only do one thing to help you this quarter, what would it be?</span></label>
+        <textarea id="top-ask" rows="4" placeholder="Be as specific as possible — the more concrete, the more we can act on it…"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="biggest-risk">Biggest risk or challenge you're facing<span class="hint">The thing that keeps you up at night</span></label>
+        <textarea id="biggest-risk" rows="4" placeholder="Could be technical, commercial, team-related, competitive, regulatory…"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="anything-else">Anything else you'd like to share?<span class="hint">Open field — use it however you'd like</span></label>
+        <textarea id="anything-else" rows="3" placeholder="Upcoming news, strategic inflection points, partnership discussions, reflections…"></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevSection(6)">← Back</button>
+      <span class="step-counter"><span>7</span> of 7</span>
+      <button class="btn-submit" onclick="submitForm()">Submit Update →</button>
+    </div>
+  </div>
+
+  <!-- Thank you -->
+  <div id="thankyou">
+    <div class="ty-circle">
+      <svg viewBox="0 0 32 32" fill="none" width="30" height="30">
+        <path d="M6 16l7 7L26 9" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>Thank you.</h2>
+    <p>Your update has been received. The Quidnet team reviews every response personally — expect a follow-up within a few days if we have questions or see ways to help.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>© 2025 Quidnet Ventures · Auckland, New Zealand</p>
+    <a href="mailto:mark.bregman@quidnetventures.com">mark.bregman@quidnetventures.com</a>
+  </div>
+</footer>
+
+<script>
+  // No credentials here — submission is proxied through a secure Netlify Function.
+
+  const TOTAL = 7;
+  let current = 0;
+
+  function updateProgress(step) {
+    document.getElementById('progress-bar').style.width = ((step + 1) / TOTAL * 100) + '%';
+  }
+
+  function nextSection(from) {
+    document.getElementById('s' + from).classList.remove('active');
+    current = from + 1;
+    document.getElementById('s' + current).classList.add('active');
+    updateProgress(current);
+    window.scrollTo(0, 0);
+  }
+
+  function prevSection(from) {
+    document.getElementById('s' + from).classList.remove('active');
+    current = from - 1;
+    document.getElementById('s' + current).classList.add('active');
+    updateProgress(current);
+    window.scrollTo(0, 0);
+  }
+
+  async function submitForm() {
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = 'Submitting…';
+    btn.disabled = true;
+
+    const morale    = document.querySelector('input[name="morale"]:checked')?.value;
+    const headcount = document.getElementById('headcount').value;
+    const support   = [...document.querySelectorAll('input[name="support"]:checked')].map(e => e.value).join(', ');
+
+    const fields = {
+      'Company':                 document.getElementById('company').value,
+      'Period':                  document.getElementById('period').value,
+      'Quarter':                 document.getElementById('period').value,
+      'Contact Names':            document.getElementById('contact-name').value,
+      'Contact Role':            document.getElementById('contact-role').value,
+      'Contact Email':           document.getElementById('contact-email').value,
+      'Company Health':          document.querySelector('input[name="health"]:checked')?.value || '',
+      'Stage':                   document.querySelector('input[name="stage"]:checked')?.value || '',
+      'Founder Morale (1-10)':   morale ? String(morale) : null,
+      'Quarter Summary':         document.getElementById('health-summary').value,
+      'Cash on Hand (NZD)':      document.getElementById('cash').value || null,
+      'Monthly Burn (NZD)':      document.getElementById('burn').value || null,
+      'Runway (Months)':         document.getElementById('runway').value || null,
+      'ARR (NZD)':               document.getElementById('arr').value || null,
+      'Revenue Trend':           document.querySelector('input[name="rev-trend"]:checked')?.value || '',
+      'Financial Notes':         document.getElementById('fin-notes').value,
+      'Milestones Achieved':     document.getElementById('milestones-achieved').value,
+      'Milestones Missed':       document.getElementById('milestones-missed').value,
+      'Goals Next Quarter':      document.getElementById('milestones-next').value,
+      'Primary KPI':             document.getElementById('kpi-primary').value,
+      'Supporting Metrics':      document.getElementById('kpi-secondary').value,
+      'Headcount':               headcount ? String(headcount) : null,
+      'Headcount Change':        document.getElementById('headcount-change').value,
+      'Key Hires / Departures':  document.getElementById('key-hires').value,
+      'Open Roles':              document.getElementById('open-roles').value,
+      'Legal / IP Updates':      document.querySelector('input[name="legal"]:checked')?.value || '',
+      'Legal Notes':             document.getElementById('legal-notes').value,
+      'Fundraising Status':      document.querySelector('input[name="fundraising"]:checked')?.value || '',
+      'Raise Details':           document.getElementById('raise-details').value,
+      'Intro Asks':              document.getElementById('intro-asks').value,
+      'Support Needed':          support,
+      'Top Ask':                 document.getElementById('top-ask').value,
+      'Biggest Risk':            document.getElementById('biggest-risk').value,
+      'Anything Else':           document.getElementById('anything-else').value,
+      'Fund':                     [...document.querySelectorAll('input[name="fund"]:checked')].map(e => e.value).join(' / ') || null,
+      'Submitted At':            new Date().toISOString(),
+    };
+
+    Object.keys(fields).forEach(k => { if (fields[k] === null || fields[k] === '') delete fields[k]; });
+
+    try {
+      // POST to our serverless Netlify Function — token is stored server-side only
+      const resp = await fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields)
+      });
+      const result = await resp.json();
+      if (!resp.ok || result.error) { throw new Error(result.error || 'Submission failed'); }
+      document.getElementById('s6').classList.remove('active');
+      document.getElementById('thankyou').style.display = 'block';
+      document.getElementById('progress-bar').style.width = '100%';
+      window.scrollTo(0, 0);
+ 
+    } catch(e) {
+      btn.textContent = 'Submit Update →';
+      btn.disabled = false;
+      alert('Submission failed: ' + e.message + '\n\nPlease try again or contact Quidnet.');
+    }
+  }
+</script>
+
+</body>
+</html>
